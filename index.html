@@ -2,218 +2,179 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Instituto Patria - Registro de Uniforme</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instituto Patria | Gestión Escolar</title>
     <style>
-        :root { 
-            --verde-patria: #2e7d32; 
-            --verde-oscuro: #1b5e20; 
-            --verde-claro: #4caf50;
-            --rojo: #c62828; 
-            --gris: #f4f4f4; 
-            --blanco: #ffffff; 
-        }
-        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--gris); padding-bottom: 50px; }
-        
-        /* Encabezado */
-        header { background: var(--verde-patria); color: var(--blanco); padding: 15px; text-align: center; }
-        .logo { width: 65px; height: auto; margin-bottom: 8px; border-radius: 5px; }
-        header h1 { margin: 0; font-size: 1.3em; text-transform: uppercase; letter-spacing: 1px; }
-        header h2 { margin: 5px 0 0; font-size: 0.85em; font-weight: 300; opacity: 0.95; }
-
-        /* Reloj y Status */
-        #reloj { background: var(--verde-oscuro); color: #fff; text-align: center; padding: 6px; font-size: 0.75em; }
-        #status { text-align: center; font-size: 0.75em; font-weight: bold; padding: 5px; color: #666; background: #fff; }
-        .online { color: var(--verde-patria) !important; }
-
-        /* Pestañas (Botones superiores) Corregidos */
-        .tab { display: flex; background: var(--verde-oscuro); position: sticky; top: 0; z-index: 100; border-bottom: 2px solid rgba(255,255,255,0.1); }
-        .tab button { 
-            flex: 1; 
-            padding: 15px; 
-            border: none; 
-            background: var(--verde-oscuro); 
-            font-weight: bold; 
-            cursor: pointer; 
-            color: rgba(255,255,255,0.6); /* Letras blancas con transparencia para lo no activo */
-            transition: 0.3s; 
-        }
-        .tab button.active { 
-            color: var(--blanco); /* Letras blancas sólidas */
-            background: var(--verde-patria); /* Fondo un poco más claro al estar activo */
-            border-bottom: 4px solid var(--blanco); 
-        }
-        
-        .container { padding: 15px; max-width: 500px; margin: auto; }
-        input, select, textarea { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 15px; }
-        
-        .card { background: #fff; padding: 15px; margin-top: 10px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 1px solid #eee; }
-        .flex-card { display: flex; align-items: center; justify-content: space-between; }
-        
-        button.btn { padding: 10px 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; color: #fff; transition: 0.2s; }
-        .ok { background: var(--verde-patria); } 
-        .bad { background: var(--rojo); }
-        
-        #panel { display: none; position: fixed; bottom: 0; background: #fff; width: 100%; padding: 20px; box-shadow: 0 -5px 20px rgba(0,0,0,0.2); border-radius: 20px 20px 0 0; z-index: 200; max-height: 85vh; overflow-y: auto; box-sizing: border-box; }
-        .grid-prendas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
-        .grid-prendas label { background: #fdfdfd; padding: 10px; border-radius: 8px; border: 1px solid #eee; font-size: 0.85em; display: flex; align-items: center; gap: 8px; cursor: pointer; }
-        .badge { background: var(--rojo); color: #fff; padding: 2px 8px; border-radius: 10px; font-size: 0.8em; float: right; }
+        :root{ --verde:#2e7d32; --verde2:#1b5e20; --azul:#1565c0; --gris:#f4f4f4; --rojo:#c62828; }
+        body{ margin:0; font-family:'Segoe UI', sans-serif; background:var(--gris); }
+        header{ background:var(--verde); color:#fff; text-align:center; padding:15px; }
+        #reloj{ background:var(--verde2); color:#fff; text-align:center; padding:6px; font-size:0.85em; }
+        #status{ text-align:center; padding:6px; font-weight:bold; background:#fff; border-bottom:1px solid #ddd; font-size:0.9em; }
+        .tabs{ display:flex; background:var(--verde2); }
+        .tabs button{ flex:1; padding:12px; border:none; background:var(--verde2); color:#ccc; cursor:pointer; }
+        .tabs button.active{ background:var(--verde); color:#fff; border-bottom:3px solid #fff; }
+        .container{ padding:15px; max-width:650px; margin:auto; }
+        input, select, textarea{ width:100%; padding:12px; margin:6px 0; border-radius:8px; border:1px solid #ccc; box-sizing: border-box; font-size: 16px; }
+        textarea{ height: 80px; resize: none; }
+        .card{ background:#fff; padding:12px; margin:8px 0; border-radius:10px; display:flex; justify-content:space-between; align-items:center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .btn{ padding:10px 15px; border:none; border-radius:6px; color:#fff; cursor:pointer; font-weight:bold; }
+        .ok{ background:var(--verde); }
+        .info{ background:var(--azul); }
+        .panel-comentario{ background:#fff; padding:15px; border-radius:10px; border:2px solid var(--verde); margin-top:10px; display:none; }
+        .check-container { display: flex; align-items: center; background: #e8f5e9; padding: 12px; border-radius: 8px; margin: 10px 0; cursor: pointer; border: 1px solid #c8e6c9; }
+        .check-container input { width: auto; margin-right: 12px; transform: scale(1.6); }
+        label { font-size: 0.85em; color: #666; font-weight: bold; margin-top: 10px; display: block; }
+        .tabla-reporte { width: 100%; border-collapse: collapse; background: #fff; margin-top: 15px; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .tabla-reporte th { background: var(--verde2); color: white; padding: 10px; font-size: 0.85em; }
+        .tabla-reporte td { padding: 12px; border-bottom: 1px solid #ddd; text-align: center; font-size: 0.9em; }
+        .badge { padding: 4px 8px; border-radius: 12px; font-weight: bold; color: white; }
+        .badge-falta { background: var(--rojo); }
+        .badge-just { background: var(--azul); }
     </style>
 </head>
 <body>
 
 <header>
-    
     <h1>Instituto Patria</h1>
-    <h2>CICLO 2025-2026 | REGISTRO DE UNIFORME</h2>
+    <small>CONTROL DE PREFECTURA</small>
 </header>
+<div id="reloj">Cargando...</div>
+<div id="status">🟡 CONECTANDO...</div>
 
-<div id="reloj">Cargando fecha...</div>
-<div id="status">🔄 Sincronizando datos...</div>
-
-<div class="tab">
-    <button id="btn-app" class="active" onclick="view('app')">REGISTRO</button>
-    <button id="btn-dash" onclick="view('dash')">DASHBOARD</button>
+<div class="tabs">
+    <button id="btn1" class="active" onclick="view('app')">UNIFORME</button>
+    <button id="btn2" onclick="view('pref')">PREFECTURA</button>
+    <button id="btn3" onclick="view('dash')">📊 DASHBOARD</button>
 </div>
 
-<div class="container" id="app">
-    <select id="periodo"><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select>
-    <input id="buscar" type="text" placeholder="🔍 Buscar alumno...">
-    <div id="resultados"></div>
+<div id="app" class="container">
+    <input id="buscarU" placeholder="🔍 1. Buscar alumno para uniforme..." oninput="filtrarAlumnos(this.value, 'resUniformes', 'U')">
+    <div id="resUniformes"></div>
+    <div id="panelUniforme" class="panel-comentario">
+        <b id="headU" style="color:var(--verde2); font-size:1.1em;"></b>
+        <label>2. Periodo:</label>
+        <select id="periodoU"><option>P1</option><option>P2</option><option>P3</option><option>P4</option><option>P5</option><option>P6</option></select>
+        <label>3. Prenda Faltante:</label>
+        <select id="tipoFaltaU">
+            <option value="Completo">✅ Completo</option>
+            <option value="Tenis">Tenis</option><option value="Calcetas">Calcetas</option>
+            <option value="Playera">Playera</option><option value="Sueter">Sueter</option>
+            <option value="Falda">Falda</option><option value="Pants">Pants</option>
+            <option value="Pantalon">Pantalón</option><option value="Short">Short</option>
+            <option value="Cabello">Cabello</option><option value="Otro">Otro</option>
+        </select>
+        <label>4. ¿Tiene justificante?</label>
+        <div class="check-container" onclick="document.getElementById('justU').click()"><input type="checkbox" id="justU"> Marcar si está justificado</div>
+        <label>5. Nota adicional:</label>
+        <textarea id="comU" placeholder="Observaciones..."></textarea>
+        <button class="btn ok" style="width:100%" onclick="enviarRegistro('U')">Guardar Reporte</button>
+        <button class="btn" style="width:100%; background:#ccc; color:#333; margin-top:5px;" onclick="location.reload()">Cancelar</button>
+    </div>
 </div>
 
-<div class="container" id="dash" style="display:none;">
-    <div class="card">
-        <strong>Filtros</strong>
-        <select id="f-periodo" onchange="cargarDash()"><option value="TODOS">Todos los Periodos</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select>
-        <select id="f-grupo" onchange="cargarDash()"><option value="TODOS">Todos los Grupos</option></select>
+<div id="pref" class="container" style="display:none;">
+    <input id="buscarP" placeholder="🔍 1. Buscar alumno para bitácora..." oninput="filtrarAlumnos(this.value, 'resPrefectura', 'P')">
+    <div id="resPrefectura"></div>
+    <div id="panelPrefectura" class="panel-comentario" style="border-color:var(--azul)">
+        <b id="headP" style="color:var(--azul); font-size:1.1em;"></b>
+        <label>2. Periodo:</label>
+        <select id="periodoP"><option>P1</option><option>P2</option><option>P3</option><option>P4</option><option>P5</option><option>P6</option></select>
+        <label>3. Tipo de Incidencia:</label>
+        <select id="tipoFaltaP">
+            <option value="Indisciplina">⚠️ Indisciplina</option><option value="Retardo">Retardo</option>
+            <option value="Salida de clase">Salida de clase</option><option value="Material">Falta de Material</option>
+            <option value="Comportamiento">Comportamiento</option>
+        </select>
+        <label>4. ¿Está justificado?</label>
+        <div class="check-container" onclick="document.getElementById('justP').click()"><input type="checkbox" id="justP"> Justificado por autoridad</div>
+        <label>5. Descripción de hechos:</label>
+        <textarea id="comP" placeholder="Detalles de lo sucedido..."></textarea>
+        <button class="btn info" style="width:100%" onclick="enviarRegistro('P')">Guardar en Bitácora</button>
+        <button class="btn" style="width:100%; background:#ccc; color:#333; margin-top:5px;" onclick="location.reload()">Cancelar</button>
     </div>
-    <div class="card" style="text-align:center;">
-        <canvas id="grafica" style="max-height: 180px; margin:auto;"></canvas>
-        <p>Registros: <strong id="total">0</strong></p>
-    </div>
-    <div id="lista-ranking"></div>
 </div>
 
-<div id="panel">
-    <strong style="color: var(--verde-patria);">Incidencia Detectada</strong><br><br>
-    <div class="grid-prendas" id="checks">
-        <label><input type="checkbox" value="Tenis"> Tenis</label>
-        <label><input type="checkbox" value="Calcetas"> Calcetas</label>
-        <label><input type="checkbox" value="Playera"> Playera</label>
-        <label><input type="checkbox" value="Sueter"> Sueter</label>
-        <label><input type="checkbox" value="Falda"> Falda</label>
-        <label><input type="checkbox" value="Pants"> Pants</label>
-        <label><input type="checkbox" value="Pantalón"> Pantalón</label>
-        <label><input type="checkbox" value="Short"> Short</label>
-        <label><input type="checkbox" value="Cabello"> Cabello</label>
-        <label><input type="checkbox" value="Otros"> Otros</label>
+<div id="dash" class="container" style="display:none;">
+    <label>1. Categoría:</label>
+    <select id="dTipo"><option value="U">Uniformes</option><option value="P">Prefectura</option></select>
+    <div style="display:flex; gap:10px;">
+        <div style="flex:1"><label>2. Periodo:</label><select id="dPer"><option>P1</option><option>P2</option><option>P3</option><option>P4</option><option>P5</option><option>P6</option></select></div>
+        <div style="flex:1"><label>3. Grupo:</label><input type="text" id="dGru" placeholder="Ej: 1A"></div>
     </div>
-    <input type="text" id="extra-desc" placeholder="Observaciones adicionales...">
-    <label style="color: var(--verde-patria); font-weight: bold; display: block; margin: 15px 0;">
-        <input type="checkbox" id="justificado"> ¿Trae justificante?
-    </label>
-    <div style="display: flex; gap: 10px;">
-        <button class="btn ok" style="flex:1" onclick="confirmar()">GUARDAR</button>
-        <button class="btn bad" style="flex:1" onclick="cerrar()">CANCELAR</button>
-    </div>
+    <button class="btn info" style="width:100%; margin-top:10px;" onclick="generarReporte()">🔍 Generar Estadísticas</button>
+    <div id="resDash"></div>
 </div>
 
 <script>
-const URL = "https://script.google.com/macros/s/AKfycbzWuMBjqISoEp08I8NK8BRxvcFceuEvy7_8itNHV9aIw_Hhx2wYgZIrpdkcMGd56SSn/exec"; 
-let alumnos = [], registros = [], sel = {}, chart;
+    const URL = "https://script.google.com/macros/s/AKfycbzVjDYPZ3JmWqp21QiVivK5qc38ByVDGFrvLlNc0Fx-2RaFLOd2ZtO0CqXkP8JvJZRm/exec"; 
+    let alumnos = [], seleccionado = null;
 
-function actualizarReloj() {
-    const ahora = new Date();
-    const opciones = { weekday: 'long', day: 'numeric', month: 'long' };
-    document.getElementById("reloj").innerText = ahora.toLocaleDateString('es-MX', opciones).toUpperCase() + " | " + ahora.toLocaleTimeString();
-}
-setInterval(actualizarReloj, 1000);
-actualizarReloj();
+    setInterval(() => document.getElementById('reloj').innerText = new Date().toLocaleString(), 1000);
+    fetch(URL + "?action=alumnos").then(r => r.json()).then(r => { alumnos = r.data; document.getElementById('status').innerText = "🟢 SISTEMA CONECTADO"; });
 
-fetch(`${URL}?action=alumnos`).then(r => r.json()).then(d => {
-    alumnos = d;
-    document.getElementById("status").innerText = "✅ SISTEMA CONECTADO - INSTITUTO PATRIA";
-    document.getElementById("status").classList.add("online");
-});
-
-document.getElementById("buscar").addEventListener("input", (e) => {
-    const val = e.target.value.toLowerCase().trim();
-    const res = document.getElementById("resultados");
-    if(val.length < 2) { res.innerHTML = ""; return; }
-    const t = val.split(" ");
-    const f = alumnos.filter(a => t.every(x => `${a.nombre} ${a.apellido1} ${a.apellido2}`.toLowerCase().includes(x))).slice(0, 6);
-    res.innerHTML = f.map(a => `
-        <div class="card flex-card">
-            <div><b>${a.nombre} ${a.apellido1} ${a.apellido2}</b><br><small>Grupo: ${a.grupo}</small></div>
-            <div>
-                <button class="btn ok" onclick="enviar('${a.nombre}','${a.apellido1}','${a.apellido2}','${a.grupo}','Correcto','-','NO')">✔</button>
-                <button class="btn bad" onclick="abrir('${a.nombre}','${a.apellido1}','${a.apellido2}','${a.grupo}')">✖</button>
+    function filtrarAlumnos(v, id, tipo) {
+        const val = v.toLowerCase();
+        const res = document.getElementById(id);
+        if (!val) { res.innerHTML = ""; return; }
+        const f = alumnos.filter(a => `${a.nombre} ${a.apellido1} ${a.apellido2}`.toLowerCase().includes(val));
+        res.innerHTML = f.slice(0, 5).map(a => `
+            <div class="card">
+                <div><b>${a.nombre} ${a.apellido1} ${a.apellido2}</b><br><small>${a.grupo}</small></div>
+                <button class="btn ${tipo==='U'?'ok':'info'}" onclick="abrirPanel('${a.nombre}','${a.apellido1}','${a.apellido2}','${a.grupo}','${tipo}')">Seleccionar</button>
             </div>
-        </div>
-    `).join('');
-});
+        `).join('');
+    }
 
-function abrir(n, a1, a2, g) { sel = {n, a1, a2, g}; document.getElementById("panel").style.display = "block"; }
-function cerrar() { 
-    document.getElementById("panel").style.display = "none"; 
-    document.querySelectorAll('#panel input').forEach(i => i.checked = false);
-    document.getElementById("extra-desc").value = "";
-}
+    function abrirPanel(n, a1, a2, g, tipo) {
+        seleccionado = { n, a1, a2, g };
+        document.getElementById(tipo === 'U' ? 'headU' : 'headP').innerText = "Alumno: " + n + " " + a1 + " " + a2;
+        document.getElementById(tipo === 'U' ? 'panelUniforme' : 'panelPrefectura').style.display = "block";
+        document.getElementById(tipo === 'U' ? 'buscarU' : 'buscarP').style.display = "none";
+        document.getElementById(tipo === 'U' ? 'resUniformes' : 'resPrefectura').innerHTML = "";
+    }
 
-function confirmar() {
-    const det = [];
-    document.querySelectorAll("#checks input:checked").forEach(c => det.push(c.value));
-    const desc = document.getElementById("extra-desc").value.trim();
-    const finalDet = (det.join(", ") + (desc ? " | Obs: " + desc : "")).replace(/^, /, "");
-    const jus = document.getElementById("justificado").checked ? "SI" : "NO";
-    enviar(sel.n, sel.a1, sel.a2, sel.g, 'Incorrecto', finalDet || "Sin especificar", jus);
-    cerrar();
-}
+    function enviarRegistro(tipo) {
+        const p = tipo === 'U' ? 'U' : 'P';
+        const payload = {
+            nombre: seleccionado.n, apellido1: seleccionado.a1, apellido2: seleccionado.a2,
+            estado: tipo === 'U' ? (document.getElementById('tipoFaltaU').value === "Completo" ? "Correcto" : "Incorrecto") : "Reporte Prefectura",
+            prenda: document.getElementById('tipoFalta' + p).value,
+            justificado: document.getElementById('just' + p).checked ? "SÍ" : "NO",
+            comentarios: document.getElementById('com' + p).value || "Sin notas adicionales",
+            periodo: document.getElementById('periodo' + p).value,
+            grupo: seleccionado.g
+        };
+        document.getElementById('status').innerText = "📤 GUARDANDO...";
+        fetch(URL, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) }).then(() => { alert("Registro guardado con éxito."); location.reload(); });
+    }
 
-function enviar(n, a1, a2, g, est, det, jus) {
-    const data = { fecha: new Date().toLocaleString(), maestro: "Profesor", periodo: document.getElementById("periodo").value, nombre: n, apellido1: a1, apellido2: a2, grupo: g, estado: est, detalle: det, justificado: jus };
-    fetch(URL, { method: "POST", mode: "no-cors", body: JSON.stringify(data) }).then(() => {
-        alert("Registro guardado exitosamente");
-        document.getElementById("buscar").value = "";
-        document.getElementById("resultados").innerHTML = "";
-    });
-}
+    function generarReporte() {
+        const t = document.getElementById('dTipo').value, p = document.getElementById('dPer').value, g = document.getElementById('dGru').value.toUpperCase();
+        if(!g) return alert("Por favor, ingresa el grupo.");
+        document.getElementById('resDash').innerHTML = "<p style='text-align:center;'>⌛ Analizando datos...</p>";
+        
+        fetch(`${URL}?action=dashboard&tipo=${t}&periodo=${p}&grupo=${g}`).then(r => r.json()).then(r => {
+            if(r.data.length === 0) { document.getElementById('resDash').innerHTML = "<p>No hay registros encontrados.</p>"; return; }
+            let h = `<table class="tabla-reporte"><tr><th>Alumno</th><th>Faltas</th><th>Justificadas</th></tr>`;
+            r.data.sort((a,b) => b.faltas - a.faltas).forEach(i => {
+                h += `<tr>
+                    <td style="text-align:left">${i.nombre}</td>
+                    <td><span class="badge badge-falta">${i.faltas}</span></td>
+                    <td><span class="badge badge-just">${i.justificados}</span></td>
+                </tr>`;
+            });
+            document.getElementById('resDash').innerHTML = h + `</table>`;
+        });
+    }
 
-function view(v) {
-    document.getElementById('app').style.display = v === 'app' ? 'block' : 'none';
-    document.getElementById('dash').style.display = v === 'dash' ? 'block' : 'none';
-    document.getElementById('btn-app').classList.toggle('active', v==='app');
-    document.getElementById('btn-dash').classList.toggle('active', v==='dash');
-    if(v === 'dash') fetch(`${URL}?action=registros`).then(r=>r.json()).then(d=>{ registros=d; poblarGrupos(); cargarDash(); });
-}
-
-function poblarGrupos() {
-    const s = document.getElementById("f-grupo");
-    const gs = [...new Set(registros.map(r => String(r.grupo).trim()))].filter(g => g!=="").sort();
-    s.innerHTML = '<option value="TODOS">Todos los Grupos</option>';
-    gs.forEach(g => s.innerHTML += `<option value="${g}">${g}</option>`);
-}
-
-function cargarDash() {
-    const pF = document.getElementById("f-periodo").value;
-    const gF = document.getElementById("f-grupo").value;
-    const f = registros.filter(r => (pF==="TODOS" || r.periodo===pF) && (gF==="TODOS" || r.grupo===gF));
-    document.getElementById("total").innerText = f.length;
-    const c = {}; let ok=0, bad=0;
-    f.forEach(r => {
-        if(r.estado==="Incorrecto") { bad++; const id=`${r.nombre} ${r.apellido1} ${r.apellido2}`; c[id]=(c[id]||0)+1; } 
-        else ok++;
-    });
-    const rank = Object.entries(c).sort((a,b)=>b[1]-a[1]);
-    document.getElementById("lista-ranking").innerHTML = rank.map(([n, num]) => `<div class="card"><span class="badge">${num} faltas</span><b>${n}</b></div>`).join('') || '<div class="card">Sin registros</div>';
-    if(chart) chart.destroy();
-    chart = new Chart(document.getElementById("grafica"), {
-        type:'doughnut', data:{labels:['Correcto','Falta'], datasets:[{data:[ok,bad], backgroundColor:['#2e7d32','#c62828']}]},
-        options: { plugins: { legend: { position: 'bottom' } } }
-    });
-}
+    function view(v) {
+        document.getElementById('app').style.display = v === 'app' ? 'block' : 'none';
+        document.getElementById('pref').style.display = v === 'pref' ? 'block' : 'none';
+        document.getElementById('dash').style.display = v === 'dash' ? 'block' : 'none';
+        document.getElementById('btn1').className = v === 'app' ? 'active' : '';
+        document.getElementById('btn2').className = v === 'pref' ? 'active' : '';
+        document.getElementById('btn3').className = v === 'dash' ? 'active' : '';
+    }
 </script>
 </body>
 </html>
